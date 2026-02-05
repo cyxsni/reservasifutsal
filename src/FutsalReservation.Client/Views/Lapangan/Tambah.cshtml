@@ -1,0 +1,77 @@
+﻿@model FutsalReservationClient.Models.LapanganModel
+@{
+    ViewBag.Title = "Tambah Lapangan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-clipboard-plus"></i> Form Tambah Lapangan</h5>
+    </div>
+    <div class="card-body">
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                <i class="bi bi-exclamation-triangle"></i> @ViewBag.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @using (Html.BeginForm("Tambah", "Lapangan", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="Status" value="Tersedia" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-tag"></i> Kode Lapangan *</label>
+                        @Html.TextBoxFor(m => m.KodeLapangan, new { @class = "form-control", placeholder = "Contoh: L003", required = "required" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-card-heading"></i> Nama Lapangan *</label>
+                        @Html.TextBoxFor(m => m.NamaLapangan, new { @class = "form-control", placeholder = "Contoh: Lapangan Utama", required = "required" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-star"></i> Jenis Lapangan *</label>
+                        @Html.DropDownListFor(m => m.JenisLapangan,
+                            new SelectList(new[] { "Reguler", "VIP", "Sintetis" }),
+                            "-- Pilih Jenis --",
+                            new { @class = "form-select", required = "required" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-cash"></i> Harga Per Jam (Rp) *</label>
+                        @Html.TextBoxFor(m => m.HargaPerJam, new { @class = "form-control", type = "number", min = "0", step = "1000", required = "required" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> <strong>Catatan:</strong> Status lapangan akan otomatis di-set sebagai "Tersedia"
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+                <a href="@Url.Action("Index", "Lapangan")" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Kembali
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Simpan Data
+                </button>
+            </div>
+        }
+    </div>
+</div>

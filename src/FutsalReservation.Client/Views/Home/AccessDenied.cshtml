@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "Akses Ditolak";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger text-center shadow">
+        <h1 class="display-1 fw-bold"><i class="bi bi-shield-lock-fill"></i> 403</h1>
+        <h2>Akses Ditolak</h2>
+        <p class="lead">Maaf, Anda tidak memiliki izin untuk mengakses halaman ini atau fitur tersebut belum tersedia.</p>
+        <hr>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary btn-lg">
+            <i class="bi bi-arrow-left-circle"></i> Kembali ke Dashboard
+        </a>
+    </div>
+</div>

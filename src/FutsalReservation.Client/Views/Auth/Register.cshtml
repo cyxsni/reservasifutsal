@@ -1,0 +1,113 @@
+﻿@{
+    ViewBag.Title = "Daftar User Baru";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="text-center mb-0">
+                    <i class="fas fa-user-plus"></i> Daftar User Baru
+                </h4>
+            </div>
+
+            <div class="card-body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p class="mb-0">@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+
+                <form method="post" action="@Url.Action("Register", "Auth")">
+                    @Html.AntiForgeryToken()
+
+                    <h5 class="mb-3">Data Pribadi</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nama Lengkap *</label>
+                        <input type="text" name="nama_pelanggan" class="form-control" required
+                               placeholder="Masukkan nama lengkap">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">No. Telepon *</label>
+                            <input type="text" name="no_telp" class="form-control" required
+                                   placeholder="08123456789">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control"
+                                   placeholder="email@example.com">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="mb-3">Akun Login</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Username *</label>
+                        <input type="text" name="username" class="form-control" required
+                               placeholder="Pilih username unik">
+                        <small class="text-muted">Username untuk login ke sistem</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Password *</label>
+                            <input type="password" name="password" class="form-control" required
+                                   placeholder="Minimal 6 karakter">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Konfirmasi Password *</label>
+                            <input type="password" name="confirm_password" class="form-control" required
+                                   placeholder="Ulangi password">
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Daftar Sekarang
+                        </button>
+                        <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-secondary">
+                            <i class="fas fa-sign-in-alt"></i> Sudah punya akun? Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-footer">
+                <small class="text-muted">
+                    * Wajib diisi<br>
+                    Dengan mendaftar, Anda menyetujui syarat dan ketentuan
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Validasi password match
+            $('input[name="confirm_password"]').on('keyup', function() {
+                var password = $('input[name="password"]').val();
+                var confirm = $(this).val();
+
+                if (password !== confirm) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+        });
+    </script>
+}

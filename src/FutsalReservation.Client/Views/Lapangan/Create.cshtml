@@ -1,0 +1,74 @@
+﻿@{
+    ViewBag.Title = "Tambah Lapangan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="fas fa-plus-circle"></i> Tambah Lapangan Baru
+                <a href="@Url.Action("Index", "Lapangan")" class="btn btn-light btn-sm float-end">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+            </h4>
+        </div>
+
+        <div class="card-body">
+            <form method="post" action="@Url.Action("Create", "Lapangan")">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Kode Lapangan *</label>
+                        <input type="text" name="kode_lapangan" class="form-control" required
+                               placeholder="Contoh: L001">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nama Lapangan *</label>
+                        <input type="text" name="nama_lapangan" class="form-control" required
+                               placeholder="Contoh: Lapangan Utama">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Jenis Lapangan *</label>
+                        <select name="jenis_lapangan" class="form-control" required>
+                            <option value="">Pilih Jenis</option>
+                            <option value="Reguler">Reguler</option>
+                            <option value="VIP">VIP</option>
+                            <option value="Sintetis">Sintetis</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Harga per Jam *</label>
+                        <input type="number" name="harga_per_jam" class="form-control" required
+                               min="0" step="10000" placeholder="Contoh: 150000">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Status *</label>
+                        <select name="status" class="form-control" required>
+                            <option value="Tersedia">Tersedia</option>
+                            <option value="Perbaikan">Perbaikan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <a href="@Url.Action("Index", "Lapangan")" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Batal
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

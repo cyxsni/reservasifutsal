@@ -1,0 +1,60 @@
+﻿@model FutsalReservationClient.Models.ReservasiModel
+@{
+    ViewBag.Title = "Update Pembayaran";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-cash-coin"></i> Update Pembayaran</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Kode Booking:</strong> @Model.KodeBooking <br />
+                    <strong>Total Tagihan:</strong> Rp @Model.TotalHarga.ToString("N0")
+                </div>
+
+                @using (Html.BeginForm("Bayar", "Reservasi", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.IdReservasi)
+
+                    <div class="mb-3">
+                        <label class="form-label">Metode Pembayaran</label>
+                        <select name="MetodePembayaran" class="form-control" required>
+                            <option value="">-- Pilih Metode --</option>
+                            <option value="Transfer Bank" @(Model.MetodePembayaran == "Transfer Bank" ? "selected" : "")>Transfer Bank</option>
+                            <option value="Cash" @(Model.MetodePembayaran == "Cash" ? "selected" : "")>Cash</option>
+                            <option value="QRIS" @(Model.MetodePembayaran == "QRIS" ? "selected" : "")>QRIS</option>
+                            <option value="E-Wallet" @(Model.MetodePembayaran == "E-Wallet" ? "selected" : "")>E-Wallet</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Status Pembayaran</label>
+                        <select name="StatusPembayaran" class="form-control" required>
+                            <option value="DP" @(Model.StatusPembayaran == "DP" ? "selected" : "")>DP (Down Payment)</option>
+                            <option value="Lunas" @(Model.StatusPembayaran == "Lunas" ? "selected" : "")>Pelunasan</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Bukti Pembayaran Baru</label>
+                        <input type="file" name="fileBukti" class="form-control" accept="image/*" required />
+                        <small class="text-muted">Upload foto struk/transfer terbaru.</small>
+                    </div>
+
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Details", new { id = Model.IdReservasi })" class="btn btn-secondary">Batal</a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-upload"></i> Kirim Pembayaran
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

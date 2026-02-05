@@ -1,0 +1,33 @@
+# VISUAL STUDIO
+.vs/
+*.user
+*.suo
+
+# COMPILED
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.pdb
+
+# PACKAGES
+**/packages/
+
+# DATABASE
+**/App_Data/
+*.mdf
+*.ldf
+
+# CONFIG TRANSFORMS
+**/Web.*.config
+
+# USER FILES
+**/*.csproj.user
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

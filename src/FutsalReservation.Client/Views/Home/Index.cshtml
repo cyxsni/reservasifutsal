@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    bool isAdmin = Session["Role"] != null && Session["Role"].ToString() == "admin";
+    string colClass = isAdmin ? "col-md-4" : "col-md-6";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    </div>
+</div>
+
+<div class="alert alert-success">
+    <h4><i class="bi bi-person-check"></i> Selamat Datang!</h4>
+    <p class="mb-0">
+        <strong>Nama:</strong> @Session["NamaLengkap"]<br />
+        <strong>Username:</strong> @Session["Username"]<br />
+        <strong>Role:</strong> <span class="badge bg-primary">@Session["Role"]</span>
+    </p>
+</div>
+
+<div class="row mt-4">
+
+    <div class="@colClass mb-3">
+        <div class="card border-primary shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-geo-alt display-1 text-primary"></i>
+                </div>
+                <h5 class="card-title">Lapangan</h5>
+                <p class="card-text text-muted">Kelola data lapangan futsal</p>
+                <a href="@Url.Action("Index", "Lapangan")" class="btn btn-primary">
+                    <i class="bi bi-arrow-right-circle"></i> Lihat Data
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (isAdmin)
+    {
+        <div class="@colClass mb-3">
+            <div class="card border-success shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-people display-1 text-success"></i>
+                    </div>
+                    <h5 class="card-title">Pelanggan</h5>
+                    <p class="card-text text-muted">Kelola data pelanggan yang terdaftar.</p>
+                    <a href="@Url.Action("Index", "Pelanggan")" class="btn btn-success">
+                        <i class="bi bi-arrow-right-circle"></i> Lihat Data
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="@colClass mb-3">
+        <div class="card border-warning shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-calendar-check display-1 text-warning"></i>
+                </div>
+                <h5 class="card-title">Reservasi</h5>
+                <p class="card-text text-muted">Buat dan kelola reservasi</p>
+                <a href="@Url.Action("Index", "Reservasi")" class="btn btn-warning">
+                    <i class="bi bi-arrow-right-circle"></i> Lihat Data
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+

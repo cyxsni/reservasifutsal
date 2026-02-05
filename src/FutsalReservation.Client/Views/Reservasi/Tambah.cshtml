@@ -1,0 +1,283 @@
+﻿@model FutsalReservationClient.Models.ReservasiModel
+
+@{
+    ViewBag.Title = "Buat Reservasi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="bi bi-calendar-plus"></i> Buat Reservasi Baru</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Home</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Reservasi")">Reservasi</a></li>
+                <li class="breadcrumb-item active">Buat</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-clipboard-plus"></i> Form Reservasi</h5>
+    </div>
+    <div class="card-body">
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <strong>Perhatian!</strong>
+                <div class="mt-2">@ViewBag.ErrorMessage</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @using (Html.BeginForm("Tambah", "Reservasi", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-person"></i> Pelanggan *
+                        </label>
+                        @if (Session["Role"] != null && Session["Role"].ToString() == "admin")
+                        {
+                            <select name="IdPelanggan" class="form-control" required>
+                                <option value="">-- Pilih Pelanggan --</option>
+                                @if (ViewBag.PelangganList != null)
+                                {
+                                    foreach (var pelanggan in ViewBag.PelangganList)
+                                    {
+                                        <option value="@pelanggan.IdPelanggan">
+                                            @pelanggan.NamaPelanggan (@pelanggan.KodePelanggan)
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control bg-light" value="@Session["Username"] (Saya)" readonly />
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-geo-alt"></i> Lapangan *
+                        </label>
+                        <select name="IdLapangan" class="form-control" required id="lapanganSelect">
+                            <option value="">-- Pilih Lapangan --</option>
+                            @if (ViewBag.LapanganList != null)
+                            {
+                                foreach (var lapangan in ViewBag.LapanganList)
+                                {
+                                    <option value="@lapangan.IdLapangan" data-harga="@lapangan.HargaPerJam">
+                                        @lapangan.NamaLapangan (@lapangan.JenisLapangan) - Rp @lapangan.HargaPerJam.ToString("N0")/jam
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-calendar3"></i> Tanggal Reservasi *
+                        </label>
+                        <input type="date" name="Tanggal" class="form-control" required
+                               value="@DateTime.Now.ToString("yyyy-MM-dd")"
+                               min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-clock"></i> Jam Mulai *
+                        </label>
+                        <select name="JamMulai" class="form-control" required id="jamMulai">
+                            <option value="">-- Pilih Jam --</option>
+                            @for (int i = 8; i <= 22; i++)
+                            {
+                                <option value="@string.Format("{0:D2}:00:00", i)">@string.Format("{0:D2}:00", i)</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-hourglass-split"></i> Durasi (jam) *
+                        </label>
+                        <select name="Durasi" class="form-control" required id="durasi">
+                            <option value="1">1 jam</option>
+                            <option value="2" selected>2 jam</option>
+                            <option value="3">3 jam</option>
+                            <option value="4">4 jam</option>
+                            <option value="5">5 jam</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="mb-3">
+                        <label class="form-label">Jam Selesai</label>
+                        <input type="text" id="jamSelesaiDisplay" class="form-control" readonly placeholder="Auto" />
+                        <input type="hidden" id="jamSelesai" name="JamSelesai" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-wallet2"></i> Status Pembayaran
+                        </label>
+                        <select name="StatusPembayaran" class="form-control" id="statusPembayaran">
+                            <option value="Belum" selected>Belum Bayar</option>
+                            <option value="DP">DP (Down Payment)</option>
+                            <option value="Lunas">Lunas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-4" id="containerMetodeBayar" style="display:none;">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-credit-card"></i> Metode Pembayaran
+                        </label>
+                        <select name="MetodePembayaran" class="form-control" id="metodePembayaran">
+                            <option value="">-- Pilih Metode --</option>
+                            <option value="Transfer Bank">Transfer Bank</option>
+                            <option value="Cash">Cash</option>
+                            <option value="QRIS">QRIS</option>
+                            <option value="E-Wallet">E-Wallet (OVO, GoPay, Dana)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-4" id="containerBuktiBayar" style="display:none;">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-image"></i> Bukti Pembayaran
+                        </label>
+                        <input type="file" name="fileBukti" id="fileBukti" class="form-control" accept="image/*" />
+                        <small class="text-muted">Upload foto struk/transfer</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-chat-left-text"></i> Catatan
+                </label>
+                <textarea name="Catatan" class="form-control" rows="3"
+                          placeholder="Tambahkan catatan jika diperlukan (opsional)"></textarea>
+            </div>
+
+            <div class="alert alert-success">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="mb-0">
+                            <i class="bi bi-calculator"></i> Total Harga
+                        </h5>
+                        <p class="mb-0 small text-muted">Harga akan dihitung otomatis berdasarkan durasi</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <h3 class="mb-0" id="totalHargaDisplay">Rp 0</h3>
+                        <input type="hidden" id="totalHarga" name="TotalHarga" value="0" />
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+                <a href="@Url.Action("Index", "Reservasi")" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Kembali
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Buat Reservasi
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            function checkStatusPembayaran() {
+                var status = $('#statusPembayaran').val();
+                if (status === 'Belum') {
+                    $('#containerMetodeBayar').slideUp();
+                    $('#containerBuktiBayar').slideUp();
+                    $('#metodePembayaran').val('');
+                    $('#fileBukti').val('');
+                } else {
+                    $('#containerMetodeBayar').slideDown();
+                    $('#containerBuktiBayar').slideDown();
+                }
+            }
+
+            $('#statusPembayaran').change(function () {
+                checkStatusPembayaran();
+            });
+
+            checkStatusPembayaran();
+
+            function formatTimeSpan(hours) {
+                return hours.toString().padStart(2, '0') + ':00:00';
+            }
+
+            function hitungTotal() {
+                var selectedOption = $('#lapanganSelect option:selected');
+                var hargaPerJam = parseFloat(selectedOption.data('harga'));
+                var durasi = parseInt($('#durasi').val());
+
+                if (hargaPerJam && durasi) {
+                    var total = hargaPerJam * durasi;
+                    $('#totalHargaDisplay').text('Rp ' + total.toLocaleString('id-ID'));
+                    $('#totalHarga').val(total);
+                } else {
+                    $('#totalHargaDisplay').text('Rp 0');
+                    $('#totalHarga').val(0);
+                }
+            }
+
+            function hitungJamSelesai() {
+                var jamMulai = $('#jamMulai').val();
+                var durasi = parseInt($('#durasi').val());
+
+                if (jamMulai && durasi) {
+                    var jam = parseInt(jamMulai.split(':')[0]);
+                    var jamSelesai = jam + durasi;
+                    var displayTime = jamSelesai.toString().padStart(2, '0') + ':00';
+                    var timeSpanValue = formatTimeSpan(jamSelesai);
+
+                    $('#jamSelesaiDisplay').val(displayTime);
+                    $('#jamSelesai').val(timeSpanValue);
+                } else {
+                    $('#jamSelesaiDisplay').val('');
+                    $('#jamSelesai').val('');
+                }
+            }
+
+            $('#lapanganSelect, #durasi').change(function () { hitungTotal(); });
+            $('#jamMulai, #durasi').change(function () { hitungJamSelesai(); });
+
+            hitungTotal();
+            hitungJamSelesai();
+        });
+    </script>
+}

@@ -1,0 +1,120 @@
+﻿@model FutsalReservationClient.Models.LapanganModel
+@{
+    ViewBag.Title = "Edit Lapangan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="bi bi-pencil"></i> Edit Lapangan</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Home</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Lapangan")">Lapangan</a></li>
+                <li class="breadcrumb-item active">Edit</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0"><i class="bi bi-clipboard-check"></i> Form Edit Lapangan</h5>
+    </div>
+    <div class="card-body">
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                <i class="bi bi-exclamation-triangle"></i> @ViewBag.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @using (Html.BeginForm("Edit", "Lapangan", new { id = Model.IdLapangan }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.IdLapangan)
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-tag"></i> Kode Lapangan *
+                        </label>
+                        @Html.TextBoxFor(m => m.KodeLapangan, new
+                        {
+                            @class = "form-control",
+                            required = "required"
+                        })
+                        <small class="text-muted">Kode tidak dapat diubah</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-card-heading"></i> Nama Lapangan *
+                        </label>
+                        @Html.TextBoxFor(m => m.NamaLapangan, new
+                        {
+                            @class = "form-control",
+                            required = "required"
+                        })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-star"></i> Jenis Lapangan *
+                        </label>
+                        <select name="JenisLapangan" class="form-control" required>
+                            <option value="Reguler" @(Model.JenisLapangan == "Reguler" ? "selected" : "")>Reguler</option>
+                            <option value="VIP" @(Model.JenisLapangan == "VIP" ? "selected" : "")>VIP</option>
+                            <option value="Sintetis" @(Model.JenisLapangan == "Sintetis" ? "selected" : "")>Sintetis</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-cash"></i> Harga Per Jam (Rp) *
+                        </label>
+                        @Html.TextBoxFor(m => m.HargaPerJam, new
+                        {
+                            @class = "form-control",
+                            type = "number",
+                            min = "0",
+                            step = "1000",
+                            required = "required"
+                        })
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-toggle-on"></i> Status *
+                </label>
+                <select name="Status" class="form-control" required>
+                    <option value="Tersedia" @(Model.Status == "Tersedia" ? "selected" : "")>Tersedia</option>
+                    <option value="Perbaikan" @(Model.Status == "Perbaikan" ? "selected" : "")>Perbaikan</option>
+                </select>
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between">
+                <a href="@Url.Action("Index", "Lapangan")" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Kembali
+                </a>
+                <button type="submit" class="btn btn-warning">
+                    <i class="bi bi-save"></i> Update Data
+                </button>
+            </div>
+        }
+    </div>
+</div>

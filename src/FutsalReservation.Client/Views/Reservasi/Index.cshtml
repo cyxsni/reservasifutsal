@@ -1,0 +1,267 @@
+﻿@model List<FutsalReservationClient.Models.ReservasiModel>
+
+@{
+    ViewBag.Title = "Daftar Reservasi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="bi bi-calendar-check"></i> Daftar Reservasi</h2>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="@Url.Action("Tambah", "Reservasi")" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Buat Reservasi Baru
+    </a>
+</div>
+
+<div class="card shadow mb-3">
+    <div class="card-header bg-secondary text-white">
+        <h6 class="mb-0"><i class="bi bi-funnel"></i> Filter Data</h6>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Status Reservasi</label>
+                <select id="filterStatus" class="form-select">
+                    <option value="">Semua Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Status Pembayaran</label>
+                <select id="filterPembayaran" class="form-select">
+                    <option value="">Semua Status</option>
+                    <option value="Belum">Belum Bayar</option>
+                    <option value="DP">DP (Down Payment)</option>
+                    <option value="Lunas">Lunas</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="button" class="btn btn-outline-secondary w-100" id="btnReset">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset Filter
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                <i class="bi bi-exclamation-triangle"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- INFO HASIL FILTER -->
+        <div id="infoFilter" class="alert alert-info" style="display:none;">
+            <i class="bi bi-info-circle"></i> <span id="infoFilterText"></span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle" id="tableReservasi">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Kode</th>
+                        <th>Tanggal</th>
+                        <th>Lapangan</th>
+                        @if (Session["Role"] != null && Session["Role"].ToString() == "admin")
+                        {
+                            <th>Pelanggan</th>
+                        }
+                        <th>Jam</th>
+                        <th>Durasi</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Pembayaran</th>
+                        <th width="150px">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr data-status="@item.StatusReservasi" data-pembayaran="@item.StatusPembayaran">
+                                <td class="fw-bold">@item.KodeBooking</td>
+                                <td>
+                                    @item.Tanggal.ToString("dd MMM yyyy")
+                                </td>
+                                <td>
+                                    @item.NamaLapangan
+                                </td>
+                                @if (Session["Role"] != null && Session["Role"].ToString() == "admin")
+                                {
+                                    <td>@item.NamaPelanggan</td>
+                                }
+                                <td>
+                                    @item.JamMulai.ToString(@"hh\:mm") - @item.JamSelesai.ToString(@"hh\:mm")
+                                </td>
+                                <td>@item.Durasi jam</td>
+                                <td>
+                                    Rp @item.TotalHarga.ToString("N0")
+                                </td>
+                                <td>
+                                    @{
+                                        var statusClass = item.StatusReservasi == "Confirmed" ? "success" :
+                                                          item.StatusReservasi == "Pending" ? "warning" :
+                                                          item.StatusReservasi == "Completed" ? "primary" : "danger";
+                                    }
+                                    <span class="badge bg-@statusClass">
+                                        @item.StatusReservasi
+                                    </span>
+                                </td>
+                                <td>
+                                    @{
+                                        var bayarClass = item.StatusPembayaran == "Lunas" ? "success" :
+                                                         item.StatusPembayaran == "DP" ? "warning" : "danger";
+                                    }
+                                    <span class="badge bg-@bayarClass">
+                                        @item.StatusPembayaran
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a href="@Url.Action("Details", "Reservasi", new { id = item.IdReservasi })"
+                                           class="btn btn-sm btn-info text-white" title="Lihat Detail">
+                                            <i class="bi bi-eye"></i> Detail
+                                        </a>
+
+                                        @if (Session["Role"] != null && Session["Role"].ToString() == "admin")
+                                        {
+                                            <a href="@Url.Action("Delete", "Reservasi", new { id = item.IdReservasi })"
+                                               class="btn btn-sm btn-dark" title="Hapus Permanen"
+                                               onclick="return confirm('Hapus data ini permanen?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr id="emptyRow">
+                            <td colspan="10" class="text-center text-muted py-5">
+                                <i class="bi bi-calendar-x display-4"></i>
+                                <p class="mt-3">Belum ada data reservasi.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div id="noDataFilter" class="text-center text-muted py-5" style="display:none;">
+            <i class="bi bi-search display-4"></i>
+            <p class="mt-3">Tidak ada data yang sesuai dengan filter.</p>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            var originalEmptyRow = $('#emptyRow');
+
+            function applyFilter() {
+                var filterStatus = $('#filterStatus').val().toLowerCase();
+                var filterPembayaran = $('#filterPembayaran').val().toLowerCase();
+
+                var visibleCount = 0;
+                var totalCount = 0;
+
+                $('#tableReservasi tbody tr').each(function () {
+                    if ($(this).attr('id') === 'emptyRow') {
+                        return;
+                    }
+
+                    totalCount++;
+
+                    var rowStatus = $(this).data('status').toString().toLowerCase();
+                    var rowPembayaran = $(this).data('pembayaran').toString().toLowerCase();
+
+                    var showRow = true;
+
+                    // Filter Status
+                    if (filterStatus !== '' && rowStatus !== filterStatus) {
+                        showRow = false;
+                    }
+
+                    // Filter Pembayaran
+                    if (filterPembayaran !== '' && rowPembayaran !== filterPembayaran) {
+                        showRow = false;
+                    }
+
+                    if (showRow) {
+                        $(this).show();
+                        visibleCount++;
+                    } else {
+                        $(this).hide();
+                    }
+                });
+
+                if (totalCount > 0) {
+                    originalEmptyRow.hide();
+
+                    if (visibleCount === 0) {
+                        $('#noDataFilter').show();
+                    } else {
+                        $('#noDataFilter').hide();
+                    }
+
+                    if (filterStatus !== '' || filterPembayaran !== '') {
+                        var infoText = 'Menampilkan ' + visibleCount + ' dari ' + totalCount + ' reservasi';
+
+                        if (filterStatus !== '' && filterPembayaran !== '') {
+                            infoText += ' (Status: ' + $('#filterStatus option:selected').text() +
+                                ', Pembayaran: ' + $('#filterPembayaran option:selected').text() + ')';
+                        } else if (filterStatus !== '') {
+                            infoText += ' (Status: ' + $('#filterStatus option:selected').text() + ')';
+                        } else if (filterPembayaran !== '') {
+                            infoText += ' (Pembayaran: ' + $('#filterPembayaran option:selected').text() + ')';
+                        }
+
+                        $('#infoFilterText').text(infoText);
+                        $('#infoFilter').slideDown();
+                    } else {
+                        $('#infoFilter').slideUp();
+                    }
+                }
+            }
+
+            $('#filterStatus, #filterPembayaran').change(function () {
+                applyFilter();
+            });
+
+            $('#btnReset').click(function () {
+                $('#filterStatus').val('');
+                $('#filterPembayaran').val('');
+                $('#tableReservasi tbody tr').show();
+                $('#noDataFilter').hide();
+                $('#infoFilter').slideUp();
+
+                if ($('#tableReservasi tbody tr').length === 1 && originalEmptyRow.length > 0) {
+                    originalEmptyRow.show();
+                }
+            });
+        });
+    </script>
+}

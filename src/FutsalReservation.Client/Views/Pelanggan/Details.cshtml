@@ -1,0 +1,94 @@
+﻿@model FutsalReservationClient.Models.PelangganModel
+@{
+    ViewBag.Title = "Detail Pelanggan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row mb-3">
+    <div class="col">
+        <h2><i class="bi bi-eye"></i> Detail Pelanggan</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Home</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Pelanggan")">Pelanggan</a></li>
+                <li class="breadcrumb-item active">Detail</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-person-lines-fill"></i> Informasi Pelanggan</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="40%"><i class="bi bi-tag"></i> Kode Pelanggan</th>
+                        <td><strong>@Model.KodePelanggan</strong></td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-person"></i> Nama Lengkap</th>
+                        <td>@Model.NamaPelanggan</td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-telephone"></i> No. Telepon</th>
+                        <td>@Model.NoTelp</td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-envelope"></i> Email</th>
+                        <td>@Model.Email</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="40%"><i class="bi bi-person-badge"></i> Username</th>
+                        <td><code>@Model.Username</code></td>
+                    </tr>
+                    <tr>
+                        <th><i class="bi bi-shield-check"></i> Role</th>
+                        <td>
+                            <span class="badge bg-@(Model.Role == "admin" ? "danger" : "info")">
+                                @Model.Role
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="alert alert-light border mt-3">
+                    <h6 class="mb-2"><i class="bi bi-info-circle"></i> Informasi Tambahan</h6>
+                    <ul class="mb-0 small">
+                        <li>Data pelanggan tersimpan dengan aman</li>
+                        <li>Password di-enkripsi di database</li>
+                        <li>Kontak: @Model.NoTelp</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between">
+            <a href="@Url.Action("Index", "Pelanggan")" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Kembali
+            </a>
+            @if (Session["Role"] != null && Session["Role"].ToString() == "admin")
+            {
+                <div>
+                    <a href="@Url.Action("Edit", "Pelanggan", new { id = Model.IdPelanggan })" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Edit Data
+                    </a>
+                    <a href="@Url.Action("Delete", "Pelanggan", new { id = Model.IdPelanggan })"
+                       class="btn btn-danger"
+                       onclick="return confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')">
+                        <i class="bi bi-trash"></i> Hapus
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,290 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="FutsalDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="lapangan">
+          <Key>
+            <PropertyRef Name="id_lapangan" />
+          </Key>
+          <Property Name="id_lapangan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="kode_lapangan" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="nama_lapangan" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="jenis_lapangan" Type="varchar" MaxLength="50" />
+          <Property Name="harga_per_jam" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="pelanggan">
+          <Key>
+            <PropertyRef Name="id_pelanggan" />
+          </Key>
+          <Property Name="id_pelanggan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="kode_pelanggan" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="nama_pelanggan" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="no_telp" Type="varchar" MaxLength="15" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="username" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="role" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="reservasi">
+          <Key>
+            <PropertyRef Name="id_reservasi" />
+          </Key>
+          <Property Name="id_reservasi" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="kode_booking" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="id_pelanggan" Type="int" Nullable="false" />
+          <Property Name="id_lapangan" Type="int" Nullable="false" />
+          <Property Name="tanggal" Type="date" Nullable="false" />
+          <Property Name="jam_mulai" Type="time" Precision="7" Nullable="false" />
+          <Property Name="jam_selesai" Type="time" Precision="7" Nullable="false" />
+          <Property Name="durasi" Type="int" Nullable="false" />
+          <Property Name="total_harga" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="status_reservasi" Type="varchar" MaxLength="20" />
+          <Property Name="status_pembayaran" Type="varchar" MaxLength="20" />
+          <Property Name="metode_pembayaran" Type="varchar" MaxLength="50" />
+          <Property Name="tanggal_pembayaran" Type="datetime" />
+          <Property Name="tanggal_booking" Type="datetime" />
+          <Property Name="catatan" Type="text" />
+          <Property Name="bukti_pembayaran" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id_user" />
+          </Key>
+          <Property Name="id_user" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="username" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="nama_lengkap" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="role" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK__reservasi__id_la__47DBAE45">
+          <End Role="lapangan" Type="Self.lapangan" Multiplicity="1" />
+          <End Role="reservasi" Type="Self.reservasi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="lapangan">
+              <PropertyRef Name="id_lapangan" />
+            </Principal>
+            <Dependent Role="reservasi">
+              <PropertyRef Name="id_lapangan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__reservasi__id_pe__48CFD27E">
+          <End Role="pelanggan" Type="Self.pelanggan" Multiplicity="1" />
+          <End Role="reservasi" Type="Self.reservasi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pelanggan">
+              <PropertyRef Name="id_pelanggan" />
+            </Principal>
+            <Dependent Role="reservasi">
+              <PropertyRef Name="id_pelanggan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FutsalDBModelStoreContainer">
+          <EntitySet Name="lapangan" EntityType="Self.lapangan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pelanggan" EntityType="Self.pelanggan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="reservasi" EntityType="Self.reservasi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__reservasi__id_la__47DBAE45" Association="Self.FK__reservasi__id_la__47DBAE45">
+            <End Role="lapangan" EntitySet="lapangan" />
+            <End Role="reservasi" EntitySet="reservasi" />
+          </AssociationSet>
+          <AssociationSet Name="FK__reservasi__id_pe__48CFD27E" Association="Self.FK__reservasi__id_pe__48CFD27E">
+            <End Role="pelanggan" EntitySet="pelanggan" />
+            <End Role="reservasi" EntitySet="reservasi" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FutsalDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="lapangan">
+          <Key>
+            <PropertyRef Name="id_lapangan" />
+          </Key>
+          <Property Name="id_lapangan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="kode_lapangan" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nama_lapangan" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="jenis_lapangan" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="harga_per_jam" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="reservasi" Relationship="FutsalDBModel.FK__reservasi__id_la__47DBAE45" FromRole="lapangan" ToRole="reservasi" />
+        </EntityType>
+        <EntityType Name="pelanggan">
+          <Key>
+            <PropertyRef Name="id_pelanggan" />
+          </Key>
+          <Property Name="id_pelanggan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="kode_pelanggan" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nama_pelanggan" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="no_telp" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="reservasi" Relationship="FutsalDBModel.FK__reservasi__id_pe__48CFD27E" FromRole="pelanggan" ToRole="reservasi" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id_user" />
+          </Key>
+          <Property Name="id_user" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nama_lengkap" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="FutsalDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="lapangan" EntityType="Self.lapangan" />
+          <EntitySet Name="pelanggan" EntityType="Self.pelanggan" />
+          <EntitySet Name="users" EntityType="Self.users" />
+          <EntitySet Name="reservasi" EntityType="FutsalDBModel.reservasi" />
+          <AssociationSet Name="FK__reservasi__id_la__47DBAE45" Association="FutsalDBModel.FK__reservasi__id_la__47DBAE45">
+            <End Role="lapangan" EntitySet="lapangan" />
+            <End Role="reservasi" EntitySet="reservasi" />
+          </AssociationSet>
+          <AssociationSet Name="FK__reservasi__id_pe__48CFD27E" Association="FutsalDBModel.FK__reservasi__id_pe__48CFD27E">
+            <End Role="pelanggan" EntitySet="pelanggan" />
+            <End Role="reservasi" EntitySet="reservasi" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="reservasi">
+          <Key>
+            <PropertyRef Name="id_reservasi" />
+          </Key>
+          <Property Name="id_reservasi" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="kode_booking" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="id_pelanggan" Type="Int32" Nullable="false" />
+          <Property Name="id_lapangan" Type="Int32" Nullable="false" />
+          <Property Name="tanggal" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="jam_mulai" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="jam_selesai" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="durasi" Type="Int32" Nullable="false" />
+          <Property Name="total_harga" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="status_reservasi" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="status_pembayaran" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="metode_pembayaran" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="tanggal_pembayaran" Type="DateTime" Precision="3" />
+          <Property Name="tanggal_booking" Type="DateTime" Precision="3" />
+          <Property Name="catatan" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="bukti_pembayaran" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="lapangan" Relationship="FutsalDBModel.FK__reservasi__id_la__47DBAE45" FromRole="reservasi" ToRole="lapangan" />
+          <NavigationProperty Name="pelanggan" Relationship="FutsalDBModel.FK__reservasi__id_pe__48CFD27E" FromRole="reservasi" ToRole="pelanggan" />
+        </EntityType>
+        <Association Name="FK__reservasi__id_la__47DBAE45">
+          <End Type="FutsalDBModel.lapangan" Role="lapangan" Multiplicity="1" />
+          <End Type="FutsalDBModel.reservasi" Role="reservasi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="lapangan">
+              <PropertyRef Name="id_lapangan" />
+            </Principal>
+            <Dependent Role="reservasi">
+              <PropertyRef Name="id_lapangan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__reservasi__id_pe__48CFD27E">
+          <End Type="FutsalDBModel.pelanggan" Role="pelanggan" Multiplicity="1" />
+          <End Type="FutsalDBModel.reservasi" Role="reservasi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pelanggan">
+              <PropertyRef Name="id_pelanggan" />
+            </Principal>
+            <Dependent Role="reservasi">
+              <PropertyRef Name="id_pelanggan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FutsalDBModelStoreContainer" CdmEntityContainer="FutsalDBEntities">
+          <EntitySetMapping Name="lapangan">
+            <EntityTypeMapping TypeName="FutsalDBModel.lapangan">
+              <MappingFragment StoreEntitySet="lapangan">
+                <ScalarProperty Name="id_lapangan" ColumnName="id_lapangan" />
+                <ScalarProperty Name="kode_lapangan" ColumnName="kode_lapangan" />
+                <ScalarProperty Name="nama_lapangan" ColumnName="nama_lapangan" />
+                <ScalarProperty Name="jenis_lapangan" ColumnName="jenis_lapangan" />
+                <ScalarProperty Name="harga_per_jam" ColumnName="harga_per_jam" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pelanggan">
+            <EntityTypeMapping TypeName="FutsalDBModel.pelanggan">
+              <MappingFragment StoreEntitySet="pelanggan">
+                <ScalarProperty Name="id_pelanggan" ColumnName="id_pelanggan" />
+                <ScalarProperty Name="kode_pelanggan" ColumnName="kode_pelanggan" />
+                <ScalarProperty Name="nama_pelanggan" ColumnName="nama_pelanggan" />
+                <ScalarProperty Name="no_telp" ColumnName="no_telp" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="role" ColumnName="role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="FutsalDBModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id_user" ColumnName="id_user" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="nama_lengkap" ColumnName="nama_lengkap" />
+                <ScalarProperty Name="role" ColumnName="role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="reservasi">
+            <EntityTypeMapping TypeName="FutsalDBModel.reservasi">
+              <MappingFragment StoreEntitySet="reservasi">
+                <ScalarProperty Name="bukti_pembayaran" ColumnName="bukti_pembayaran" />
+                <ScalarProperty Name="catatan" ColumnName="catatan" />
+                <ScalarProperty Name="tanggal_booking" ColumnName="tanggal_booking" />
+                <ScalarProperty Name="tanggal_pembayaran" ColumnName="tanggal_pembayaran" />
+                <ScalarProperty Name="metode_pembayaran" ColumnName="metode_pembayaran" />
+                <ScalarProperty Name="status_pembayaran" ColumnName="status_pembayaran" />
+                <ScalarProperty Name="status_reservasi" ColumnName="status_reservasi" />
+                <ScalarProperty Name="total_harga" ColumnName="total_harga" />
+                <ScalarProperty Name="durasi" ColumnName="durasi" />
+                <ScalarProperty Name="jam_selesai" ColumnName="jam_selesai" />
+                <ScalarProperty Name="jam_mulai" ColumnName="jam_mulai" />
+                <ScalarProperty Name="tanggal" ColumnName="tanggal" />
+                <ScalarProperty Name="id_lapangan" ColumnName="id_lapangan" />
+                <ScalarProperty Name="id_pelanggan" ColumnName="id_pelanggan" />
+                <ScalarProperty Name="kode_booking" ColumnName="kode_booking" />
+                <ScalarProperty Name="id_reservasi" ColumnName="id_reservasi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
